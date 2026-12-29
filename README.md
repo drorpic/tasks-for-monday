@@ -57,8 +57,6 @@ npm run images        # redraws the listing images from the panel tests' screens
 orca plugin dev load .
 ```
 
-Tests use made-up tasks and no network. The worker's shape follows [Todoist for Orca](https://github.com/gasparhabif/todoist-for-orca) (MIT).
-
 ## Say hello
 
 Made by [drorpic](https://x.com/drorpic). Questions or ideas? Find me on X.
