@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "tasks-for-monday",
+  "name": "Tasks for monday.com",
+  "version": "1.0.0",
+  "description": "Your monday.com tasks in Orca's sidebar, from the boards you pick. See what is due, change a status, add a task, or send one to an agent. Unofficial.",
+  "author": {
+    "name": "drorpic",
+    "url": "https://x.com/drorpic"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "The sidebar with an open task, and a calendar with the day's tasks"
+  },
+  "screenshots": [
+    {
+      "path": "images/tasks.png",
+      "alt": "Tasks listed by due date, and by group with a bar for what is left",
+      "caption": "By date, or by group with progress"
+    },
+    {
+      "path": "images/calendar.png",
+      "alt": "A month with dots on days that have tasks, and one day's tasks on their own",
+      "caption": "Click a day to see only its tasks"
+    },
+    {
+      "path": "images/setup.png",
+      "alt": "A list of boards to tick, and the columns guessed for each board",
+      "caption": "Pick your boards, then check the columns"
+    },
+    {
+      "path": "images/agent.png",
+      "alt": "An open task with its details, and the message to an agent before it is sent",
+      "caption": "Open a task, or send it to an agent"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "tasks",
+        "title": "Tasks for monday.com",
+        "icon": "calendar",
+        "entry": "src/panel/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:launch"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "tasks-for-monday",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "sh scripts/check.sh",
+    "images": "node scripts/images.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT"
+}
